@@ -1,4 +1,9 @@
-@import 'tailwindcss';
+/* @import 'tailwindcss'; */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@source "../node_modules/streamdown/dist/*.ts";
 
 @plugin "tailwindcss-animate";
 

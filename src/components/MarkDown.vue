@@ -26,7 +26,7 @@
 <script lang="ts" setup>
 import RootErrorFallback from './RootErrorFallback.vue'
 import UserInput from './UserInput.vue'
-import Result from './Result.vue'
+import Result from './ResultComp.vue'
 import { useEditorStore } from '@/stores/editor'
 
 const editorStore = useEditorStore()
