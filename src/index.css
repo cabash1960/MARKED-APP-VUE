@@ -1,11 +1,9 @@
-/* @import 'tailwindcss'; */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@source "../node_modules/streamdown/dist/*.ts";
+@import 'tailwindcss';
 
 @plugin "tailwindcss-animate";
+
+@source "../src/**/*.{vue,js,ts,jsx,tsx}";
+@source "../node_modules/streamdown/dist/*.ts";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -54,8 +52,32 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-}
 
+  --sd-primary: #000814;
+  /* Blue 500 */
+  --sd-primary-variant: #2563eb;
+
+  /* Blue 600 */
+  --sd-on-primary: #1a1a1a;
+  --sd-surface: #ffffff;
+  --sd-on-surface: #1f2937;
+  /* Gray 800 */
+  --sd-surface-container: #f3f4f6;
+  /* Gray 100 */
+  --sd-surface-container-low: #f9fafb;
+  /* Gray 50 */
+  --sd-surface-container-lowest: #ffffff;
+  --sd-surface-container-high: #e5e7eb;
+  /* Gray 200 */
+  --sd-border-color: #e5e7eb;
+  /* Gray 200 */
+}
+.streamdown-vue p {
+  color: var(--sd-primary);
+}
+.streamdown-vue h1 {
+  color: #000814;
+}
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

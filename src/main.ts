@@ -2,6 +2,8 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import './index.css'
+import 'katex/dist/katex.min.css'
+import 'streamdown-vue/style.css'
 
 import App from './App.vue'
 import router from './router'

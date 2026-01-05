@@ -8,8 +8,20 @@
     <details class="mb-4 text-left">
       <summary class="cursor-pointer text-gray-700 font-medium">Error Details</summary>
       <pre class="bg-gray-100 p-2 rounded overflow-auto text-sm text-red-600 mt-2">{{
-        rootError
+        rootError.message
       }}</pre>
+      <pre
+        v-if="rootError.stack"
+        class="bg-gray-100 p-2 rounded overflow-auto text-xs text-gray-600 mt-2"
+        >{{ rootError.stack }}</pre
+      >
+      <pre
+        v-if="rootError.componentName"
+        class="bg-gray-100 p-2 rounded overflow-auto text-xs text-blue-600 mt-2"
+      >
+Component: {{ rootError.componentName }}
+Info: {{ rootError.info }}
+      </pre>
     </details>
     <button
       @click="resetError"
@@ -24,11 +36,35 @@
 <script lang="ts" setup>
 import { onErrorCaptured, ref } from 'vue'
 
-const rootError = ref<string | null>(null)
+interface ErrorDetails {
+  message: string
+  stack?: string
+  componentName?: string
+  info?: string
+}
 
-onErrorCaptured((err: unknown) => {
-  rootError.value = err instanceof Error ? err.message : String(err)
-  return false
+const rootError = ref<ErrorDetails | null>(null)
+
+onErrorCaptured((err: unknown, instance, info) => {
+  // Log to console for debugging
+  console.error('=== ERROR CAPTURED BY BOUNDARY ===')
+  console.error('Error:', err)
+  console.error('Component:', instance?.$options.__name || instance?.$options.name)
+  console.error('Info:', info)
+  if (err instanceof Error) {
+    console.error('Stack:', err.stack)
+  }
+  console.error('==================================')
+
+  // Store error details
+  rootError.value = {
+    message: err instanceof Error ? err.message : String(err),
+    stack: err instanceof Error ? err.stack : undefined,
+    componentName: instance?.$options.__name || instance?.$options.name || 'Unknown',
+    info: info,
+  }
+
+  return false // Stop propagation
 })
 
 function resetError() {

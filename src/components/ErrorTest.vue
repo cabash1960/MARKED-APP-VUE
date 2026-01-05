@@ -1,7 +1,7 @@
+<script setup lang="ts">
+throw new Error('I crashed! 💥')
+</script>
+
 <template>
-  <div></div>
+  <div style="display: none"></div>
 </template>
-
-<script lang="ts" setup></script>
-
-<style lang="scss" scoped></style>
